@@ -54,13 +54,14 @@ To protect the CMS with authentication:
 1. Create an Access Application in [Cloudflare Zero Trust](https://one.dash.cloudflare.com/)
 2. Configure identity providers (Google, GitHub, email OTP, etc.)
 3. Copy the Application Audience (AUD) tag
-4. Update `wrangler.jsonc`:
+4. Update `worker.env` in `cloudflare.config.ts`:
 
-```jsonc
-"vars": {
-  "CF_ACCESS_AUD": "your-application-audience-tag",
-  "CF_ACCESS_TEAM": "your-team-domain"
-}
+```ts
+env: {
+  // ...
+  CF_ACCESS_AUD: bindings.text("your-application-audience-tag"),
+  CF_ACCESS_TEAM: bindings.text("your-team-domain"),
+},
 ```
 
 When not configured, authentication is bypassed (useful for local development).
@@ -71,24 +72,21 @@ When not configured, authentication is bypassed (useful for local development).
 # From repository root
 npm run deploy:cms
 
-# Or from this directory
-wrangler deploy
+# Or from this directory (build the CMS UI first: npm run build -w packages/cms-ui)
+npm run deploy
 ```
 
-**Important**: The Embed Worker must be deployed first, as this worker references its Durable Objects via the `script_name` binding.
+**Important**: The Embed Worker must be deployed first, as this worker references its Durable Objects via a named Durable Object binding.
 
 ## Cross-Worker Durable Object Binding
 
-This worker accesses the Embed Worker's Durable Objects using:
+This worker accesses the Embed Worker's Durable Objects using a binding in `cloudflare.config.ts`:
 
-```jsonc
-"durable_objects": {
-  "bindings": [{
-    "name": "POLL_COUNTER",
-    "class_name": "PollVoteCounter",
-    "script_name": "newsroom-polls-embed"  // References the embed worker
-  }]
-}
+```ts
+POLL_COUNTER: bindings.durableObject({
+  worker: "newsroom-polls", // References the embed worker
+  exportName: "PollVoteCounter",
+}),
 ```
 
 ## License

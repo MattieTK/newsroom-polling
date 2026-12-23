@@ -8,6 +8,9 @@
     "jsx": "react",
     "lib": ["ES2022"]
   },
-  "include": ["src/**/*"],
+  "include": [
+    "src/**/*",
+    ".cloudflare/types"
+  ],
   "exclude": ["node_modules", "dist"]
 }

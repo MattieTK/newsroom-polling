@@ -76,10 +76,10 @@ newsroom-polling/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.19+
 - npm
 - Cloudflare account with Workers and D1 access
-- Wrangler CLI (included as a dev dependency)
+- [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) (included as a dev dependency)
 
 ### 1. Clone and Install
 
@@ -159,13 +159,14 @@ To protect the CMS with authentication:
 3. Set the application domain to your CMS worker URL
 4. Configure identity providers (Google, GitHub, email OTP, etc.)
 5. Copy the **Application Audience (AUD)** tag
-6. Update `packages/cms-worker/wrangler.jsonc`:
+6. Update `worker.env` in `packages/cms-worker/cloudflare.config.ts`:
 
-```jsonc
-"vars": {
-  "CF_ACCESS_AUD": "your-application-audience-tag",
-  "CF_ACCESS_TEAM": "your-team-domain"  // e.g., "mycompany" from mycompany.cloudflareaccess.com
-}
+```ts
+env: {
+  // ...
+  CF_ACCESS_AUD: bindings.text("your-application-audience-tag"),
+  CF_ACCESS_TEAM: bindings.text("your-team-domain"), // e.g., "mycompany" from mycompany.cloudflareaccess.com
+},
 ```
 
 7. Redeploy: `npm run deploy:cms`
