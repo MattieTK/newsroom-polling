@@ -7,7 +7,7 @@ import { ERROR_CODES } from '@newsroom-polling/shared';
  * Serves the iframe HTML containing the Vanilla JS poll embed widget
  */
 export async function handleEmbed(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   // Get Durable Object stub for this poll
   const doId = c.env.POLL_COUNTER.idFromName(pollId);

@@ -6,7 +6,7 @@ import { Context } from 'hono';
  * Connects directly to the Durable Object's SSE endpoint.
  */
 export async function handleStream(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   // Get Durable Object stub for this poll
   const doId = c.env.POLL_COUNTER.idFromName(pollId);

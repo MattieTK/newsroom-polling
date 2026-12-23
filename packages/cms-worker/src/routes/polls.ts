@@ -184,7 +184,7 @@ export async function handleCreatePoll(c: Context): Promise<Response> {
  * Retrieves detailed information about a specific poll
  */
 export async function handleGetPoll(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   const response = await callDO(c, pollId, '/get');
 
@@ -204,7 +204,7 @@ export async function handleGetPoll(c: Context): Promise<Response> {
  * Updates a poll's question and answers (draft only)
  */
 export async function handleUpdatePoll(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   let body;
   try {
@@ -243,7 +243,7 @@ export async function handleUpdatePoll(c: Context): Promise<Response> {
  * Deletes a poll
  */
 export async function handleDeletePoll(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   const response = await callDO(c, pollId, '/delete', 'POST');
 
@@ -268,7 +268,7 @@ export async function handleDeletePoll(c: Context): Promise<Response> {
  * Publishes a draft poll
  */
 export async function handlePublishPoll(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   const response = await callDO(c, pollId, '/publish', 'POST');
 
@@ -292,7 +292,7 @@ export async function handlePublishPoll(c: Context): Promise<Response> {
  * Closes a published poll
  */
 export async function handleClosePoll(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   const response = await callDO(c, pollId, '/close', 'POST');
 
@@ -316,7 +316,7 @@ export async function handleClosePoll(c: Context): Promise<Response> {
  * Resets a poll by removing all votes (keeps poll and answers)
  */
 export async function handleResetPoll(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   const response = await callDO(c, pollId, '/reset', 'POST');
 

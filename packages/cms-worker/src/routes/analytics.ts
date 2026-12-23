@@ -14,7 +14,7 @@ import {
  * Retrieves detailed analytics and voting trends for a poll
  */
 export async function handleGetAnalytics(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   const queryParams = Object.fromEntries(new URL(c.req.url).searchParams);
   const validation = validateQuery(queryParams, analyticsQuerySchema);
