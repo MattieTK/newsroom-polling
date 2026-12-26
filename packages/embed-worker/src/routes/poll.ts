@@ -8,7 +8,7 @@ import { ERROR_CODES } from '@newsroom-polling/shared';
  * from the poll's Durable Object.
  */
 export async function handleGetPoll(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   // Get Durable Object stub for this poll
   const doId = c.env.POLL_COUNTER.idFromName(pollId);

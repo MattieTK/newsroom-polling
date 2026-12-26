@@ -11,7 +11,7 @@ import { generateFingerprint } from '../lib/fingerprint.js';
  * No D1 database is used.
  */
 export async function handleVote(c: Context): Promise<Response> {
-  const pollId = c.req.param('pollId');
+  const pollId = c.req.param('pollId')!;
 
   // Parse and validate request body
   let body;

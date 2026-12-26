@@ -40,10 +40,10 @@ The worker runs on http://localhost:8787
 
 ## Configuration
 
-See `wrangler.jsonc` for configuration. Key settings:
+See `cloudflare.config.ts` for configuration. Key settings:
 
 - **Durable Objects**: `POLL_COUNTER` binding to `PollVoteCounter` class
-- **SQLite Storage**: Enabled via `new_sqlite_classes` migration
+- **SQLite Storage**: Declared with `exports.durableObject({ storage: "sqlite" })`
 
 ## Deployment
 
@@ -52,7 +52,7 @@ See `wrangler.jsonc` for configuration. Key settings:
 npm run deploy:embed
 
 # Or from this directory
-wrangler deploy
+npm run deploy
 ```
 
 **Important**: This worker must be deployed before the CMS worker, as the CMS worker references this worker's Durable Objects.
